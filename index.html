@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>I/XII/MMVIII</title>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Quicksand', sans-serif;
+      background-image: url('images/Fondo1.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .invitacion {
+      background-color: #fff9f5;
+      border: 8px double #eca5c5;
+      width: 88%;
+      height: 88%;
+      margin: auto;
+      margin-top: 3%;
+      padding: 50px;
+      border-radius: 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+      animation: floatIn 1.5s ease;
+    }
+
+    @keyframes floatIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .contenido-texto {
+      text-align: right;
+      align-self: flex-end;
+      padding-right: 160px;
+      z-index: 3;
+    }
+
+    .titulo {
+      font-family: 'Luckiest Guy', cursive;
+      font-size: 110px;
+      color: #ffdead;
+      font-weight: normal;
+      text-shadow: 4px 4px 7px #deab53;
+      line-height: 1.2;
+      letter-spacing: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .titulo span {
+      display: inline-block;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: aparecer 0.6s ease forwards;
+    }
+
+    .titulo span:nth-child(1) { animation-delay: 0.2s; }
+    .titulo span:nth-child(2) { animation-delay: 0.6s; }
+    .titulo span:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .autor {
+      font-family: 'Gloria Hallelujah', cursive;
+      font-size: 24px;
+      color: #a05866;
+      margin-top: 10px;
+      font-style: italic;
+      text-shadow: 1px 1px 2px #ffdee9;
+    }
+
+    .conejo {
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 440px;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      z-index: 2;
+      filter: drop-shadow(4px 6px 12px rgba(0, 0, 0, 0.2));
+    }
+
+    .conejo:hover {
+      transform: scale(1.1) rotate(-3deg);
+      filter: brightness(1.05);
+    }
+
+    .perlas {
+      position: absolute;
+      width: 100px;
+      z-index: 4;
+      animation: brillar 2.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes brillar {
+      from { filter: drop-shadow(0 0 5px rgba(255, 192, 203, 0.5)); }
+      to { filter: drop-shadow(0 0 15px rgba(255, 192, 203, 1)); }
+    }
+
+    .perlas.izq {
+      top: -40px;
+      left: -40px;
+    }
+
+    .perlas.der {
+      bottom: -40px;
+      right: -40px;
+    }
+
+    .botones-japoneses {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      padding-bottom: 10px;
+      z-index: 5;
+    }
+
+    .botones-japoneses button {
+      background-color: #d9b6f2;
+      color: #5a426c;
+      font-size: 18px;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      position: relative;
+      clip-path: ellipse(60% 100% at 50% 50%);
+    }
+
+    .botones-japoneses button:hover {
+      background-color: #c8a2dc;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .botones-japoneses button:active {
+      transform: scale(0.95);
+      box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .botones-japoneses a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="invitacion">
+    <img src="images/perlas1.png" class="perlas izq" alt="perlas izquierda">
+    <img src="images/perlas1.png" class="perlas der" alt="perlas derecha">
+
+    <div class="contenido-texto">
+      <h1 class="titulo">
+        <span>¡Estás Invitado</span>
+        <span>al Cumpleaños</span>
+        <span>de Eric Cupid!</span>
+      </h1>
+      <a href="Testimonio.html" class="autor">By: Barni</a>
+    </div>
+
+    <a href="codigo_vestimenta.html">
+      <img src="images/bunny1.png" class="conejo" alt="conejo">
+    </a>
+
+    <!-- BOTONES EN LA PARTE INFERIOR DE LA TARJETA -->
+    <div class="botones-japoneses">
+      <!-- Botón original -->
+      <button onclick="alert('Kyman canon')">パンダ</button>
+
+
+      <!-- Botón galería (conectado correctamente) -->
+      <a href="ギャラリー.html">
+        <button>ギャラリー</button>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código de Vestimenta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa: #ff5b8a;
+      --melocoton: #ffcb9a;
+      --vino: #a24242;
+      --crema: #fffbf5;
+      --gris: #5d5148;
+      --cafe-suave: #a1866f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background: url('images/fondo2.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--gris);
+    }
+
+    .filtro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.7);
+      z-index: 0;
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      background-color: var(--crema);
+      border-radius: 30px;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .decoracion-izquierda, .contenido-derecha {
+      flex: 1 1 50%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .contenedor-imagenes {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contenedor-imagenes img {
+      width: 60%;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .contenedor-imagenes img:hover {
+      transform: scale(1.05);
+    }
+
+    .titulo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4em;
+      font-weight: 800;
+      color: var(--melocoton);
+      text-shadow: 3px 3px 0 var(--rosa);
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .prohibido {
+      font-size: 1.3em;
+      color: var(--vino);
+      font-weight: 700;
+      margin-top: 30px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    ul li {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+      color: var(--rosa);
+    }
+
+    .tachado {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .gatito {
+      width: 130px;
+      margin-top: 25px;
+      border-radius: 10px;
+      animation: temblor-diagonal 0.35s infinite;
+    }
+
+    @keyframes temblor-diagonal {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-5px, -5px) rotate(-1deg); }
+      40% { transform: translate(5px, 5px) rotate(1deg); }
+      60% { transform: translate(-5px, 5px) rotate(-1deg); }
+      80% { transform: translate(5px, -5px) rotate(1deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: var(--crema);
+      color: var(--gris);
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-button:hover {
+      background-color: var(--cafe-suave);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .contenedor {
+        flex-direction: column;
+        padding: 30px 20px;
+        margin: 40px 10px;
+      }
+
+      .titulo {
+        font-size: 2.5em;
+      }
+
+      .contenedor-imagenes img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="filtro"></div>
+
+  <div class="contenedor">
+    <div class="decoracion-izquierda">
+      <div class="contenedor-imagenes">
+        <img src="images/traje1.jpg" alt="Traje elegante">
+        <img src="images/hamster1.jpg" alt="Hamster con estilo">
+      </div>
+    </div>
+    
+    <div class="contenido-derecha">
+      <h1 class="titulo">CÓDIGO DE<br>VESTIMENTA</h1>
+      <p class="prohibido">ESTRICTAMENTE PROHIBIDO:</p>
+      <ul>
+        <li>IR COMO VAGABUNDO</li>
+        <li>INTENTAR IR MEJOR QUE EL CUMPLEAÑERO (POR MÁS QUE FALLEN EN ELLO)</li>
+        <li class="tachado">NO TRAER REGALO</li>
+      </ul>
+      <img src="images/eric1.jpg" alt="Eric enojado" class="gatito">
+    </div>
+  </div>
+
+  <button class="back-button" onclick="window.location.href='index.html'">← Back</button>
+
+</body>
+</html>

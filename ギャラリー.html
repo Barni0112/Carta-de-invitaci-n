@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ギャラリー</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-image: url('images/Fondo3.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      overflow-x: hidden; /* evita scroll horizontal */
+    }
+
+    .filtro-beige {
+      background-color: rgba(255, 248, 230, 0.4);
+      width: 100%;
+      min-height: 100vh;
+      padding: 60px 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 66px;
+      color: #c2973c;
+      text-shadow:
+        0 0 20px white,
+        0 0 8px white,
+        2px 2px 6px rgba(0, 0, 0, 0.25),
+        0 0 18px rgba(255, 220, 130, 0.6);
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: aparecer 1.2s ease-out forwards;
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-auto-rows: 220px;
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .foto {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 2px dashed white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .foto:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .horizontal {
+      grid-column: span 2;
+    }
+
+    .vertical {
+      grid-row: span 2;
+    }
+
+    .grande {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .pequena {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+
+    .friend13 img {
+      transform: scale(1.1);
+    }
+
+    .volver {
+      display: block;
+      margin: 50px auto 10px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 18px;
+      color: white;
+      background-color: #c2973c;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: bold;
+      width: fit-content;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .volver:hover {
+      background-color: #dcb563;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="filtro-beige">
+    <h1>Erinnerungen</h1>
+
+    <div class="galeria">
+      <div class="foto"><img src="images/friend.png" alt=""></div>
+      <div class="foto pequena"><img src="images/friend2.png" alt=""></div>
+      <!-- friend13 ocupa la posición que tenía friend3 -->
+      <div class="foto grande friend13"><img src="images/friend13.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend4.png" alt=""></div>
+      <div class="foto pequena"><img src="images/friend5.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend6.png" alt=""></div>
+      <div class="foto"><img src="images/friend7.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend8.png" alt=""></div>
+      <div class="foto"><img src="images/friend9.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend10.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend11.png" alt=""></div>
+      <div class="foto pequena"><img src="images/friend12.png" alt=""></div>
+      <!-- friend3 ocupa la posición que tenía friend13 -->
+      <div class="foto vertical"><img src="images/friend3.png" alt=""></div>
+      <div class="foto"><img src="images/friend14.png" alt=""></div>
+      <div class="foto grande"><img src="images/friend19.webp" alt=""></div>
+      <div class="foto"><img src="images/friend17.png" alt=""></div>
+      <div class="foto horizontal"><img src="images/friend15.png" alt=""></div>
+      <div class="foto"><img src="images/friend16.png" alt=""></div>
+      <div class="foto vertical"><img src="images/friend20.webp" alt=""></div>
+      <div class="foto pequena"><img src="images/friend21.webp" alt=""></div>
+    </div>
+
+    <a href="index.html" class="volver">no juzgar si solo hay de roblox :,v</a>
+  </div>
+</body>
+</html>
